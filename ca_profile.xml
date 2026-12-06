@@ -15,6 +15,12 @@ Oneirodex is for software you are authorized to share. It ships no BIOS or firmw
 
 Project and source: https://github.com/cephyrixzyth/Audiotheca
 Issues: https://github.com/cephyrixzyth/Audiotheca/issues
+
+**Prism Stage** is a browser studio for audio-reactive visuals, cue lists, and projection mapping. The container serves the studio over TCP 4863. Shows and media stay in the browser.
+
+Project and source: https://github.com/cephyrixzyth/Prism-Stage
+Setup guide: https://github.com/cephyrixzyth/Prism-Stage/blob/main/docs/docker-unraid.md
+Issues: https://github.com/cephyrixzyth/Prism-Stage/issues
   </Profile>
   <Icon>https://raw.githubusercontent.com/cephyrixzyth/unraid-templates/main/icon.png</Icon>
   <WebPage>https://github.com/cephyrixzyth/Oneirodex</WebPage>
