@@ -14,7 +14,7 @@
 &#xD;
 One container includes the web app and PostgreSQL. Point Games at your existing game share (mounted read-only), keep Appdata on cache/SSD, and open the WebUI to start setup. Your database, settings, generated secrets, and artwork stay in Appdata.&#xD;
 &#xD;
-Release 1.6.6 · Multi-architecture image for amd64 and arm64. Optional metadata, workstation artwork, ClamAV, and TRAWL connections are configured by you and off until enabled.&#xD;
+Release 1.6.7 · Multi-architecture image for amd64 and arm64. Optional metadata, workstation artwork, ClamAV, and TRAWL connections are configured by you and off until enabled.&#xD;
 &#xD;
 Oneirodex does not include game files, BIOS, firmware, or encryption keys. Use only software you are authorized to access. Install, backup, and update guide: https://github.com/cephyrixzyth/Oneirodex/blob/main/docs/runbooks/unraid-community-apps.md</Overview>
   <Category>Tools: Productivity: MediaApp:Other:</Category>
@@ -31,8 +31,8 @@ Oneirodex does not include game files, BIOS, firmware, or encryption keys. Use o
   <PostArgs/>
   <CPUset/>
   <DateInstalled/>
-  <DonateText/>
-  <DonateLink/>
+  <DonateText>Optional thank-you tips for the Oneirodex hobby project</DonateText>
+  <DonateLink>https://ko-fi.com/cephyrixzyth</DonateLink>
   <Requires/>
   <Config Name="WebUI Port" Target="5006" Default="5006" Mode="tcp" Description="Web interface." Type="Port" Display="always" Required="true" Mask="false">5006</Config>
   <Config Name="Appdata" Target="/config" Default="/mnt/user/appdata/oneirodex" Mode="rw" Description="Database, generated secrets, logs, themes, covers and uploads. Keep this on the cache / an SSD and include it in your appdata backup." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/oneirodex</Config>
