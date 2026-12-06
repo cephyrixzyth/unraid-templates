@@ -8,7 +8,7 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/cephyrixzyth/Audiotheca/issues</Support>
   <Project>https://github.com/cephyrixzyth/Audiotheca</Project>
-  <Overview>Audiotheca 1.2.0 with Engine 11.0.0 scans, identifies, deduplicates and plans the restructuring of large audio-software and sample libraries stored on your array. It lists archive contents without extracting, finds duplicate products with strict matching, proposes vendor-folder routing, and writes CSV/JSON reports before anything moves. Dry-run is the default, and nothing is ever permanently deleted: suspected duplicates go to a review folder.
+  <Overview>Audiotheca 1.2.1 with Engine 11.0.0 scans, identifies, deduplicates and plans the restructuring of large audio-software and sample libraries stored on your array. It lists archive contents without extracting, finds duplicate products with strict matching, proposes vendor-folder routing, and writes CSV/JSON reports before anything moves. Dry-run is the default, and nothing is ever permanently deleted: suspected duplicates go to a review folder.
 
 The browser UI (nginx) and the API engine run together in this one container. Mount your library read-only for dry-run scans.
 
