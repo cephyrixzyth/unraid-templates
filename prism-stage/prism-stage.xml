@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Container version="2">
+  <Name>Prism Stage</Name>
+  <Repository>ghcr.io/cephyrixzyth/prism-stage:latest</Repository>
+  <Registry>https://github.com/cephyrixzyth/Prism-Stage/pkgs/container/prism-stage</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/cephyrixzyth/Prism-Stage/issues</Support>
+  <Project>https://github.com/cephyrixzyth/Prism-Stage</Project>
+  <ReadMe>https://github.com/cephyrixzyth/Prism-Stage/blob/main/docs/docker-unraid.md</ReadMe>
+  <Overview>Browser studio for audio-reactive artwork, live cue lists, and projection mapping. Shows and media live in the browser. Use trusted HTTPS for camera, microphone, MIDI, and network receivers. Run the desktop launcher for native show-control integrations.</Overview>
+  <Category>MediaApp:Other: Tools:Utilities:</Category>
+  <WebUI>http://[IP]:[PORT:4863]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/cephyrixzyth/unraid-templates/main/prism-stage/prism-stage.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/cephyrixzyth/unraid-templates/main/prism-stage/icon.png</Icon>
+  <Config Name="WebUI Port" Target="4863" Default="4863" Mode="tcp" Description="Browser studio HTTP port." Type="Port" Display="always" Required="true" Mask="false">4863</Config>
+</Container>
