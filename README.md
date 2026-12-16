@@ -22,10 +22,10 @@ Oneirodex is intended for software you are authorized to share. The image does n
 
 ## Audiotheca
 
-[Audiotheca](https://github.com/cephyrixzyth/Audiotheca) scans, deduplicates and organizes large audio-software and sample libraries. The template is in [`audiotheca/audiotheca.xml`](audiotheca/audiotheca.xml) and installs `ghcr.io/cephyrixzyth/audiotheca` (web UI and API engine in one container).
+[Audiotheca](https://github.com/cephyrixzyth/Audiotheca) scans, deduplicates and organizes large audio-software and sample libraries, and includes Studio, a browser DAW with DJ decks and 3D listening rooms. The template is in [`audiotheca/audiotheca.xml`](audiotheca/audiotheca.xml) and installs `ghcr.io/cephyrixzyth/audiotheca` (web UI and API engine in one container).
 
 - Map **Library** to the share to scan. It is mounted read-only at `/library` by default.
 - Set **API token** and **Proxy secret** to two different long random strings (`openssl rand -hex 32`).
-- Open the WebUI on port 4210.
+- Put your server IP or hostname in **TLS hostnames**, then open the WebUI over HTTPS on port 4211 and accept the self-signed certificate once (plain HTTP on 4210 redirects there). Studio recording, MIDI, VR and the DJ key lock need HTTPS.
 
 Issues: [Audiotheca issue tracker](https://github.com/cephyrixzyth/Audiotheca/issues). The AGPL-3.0 license in this repository covers the template files; the Audiotheca application is licensed separately.
