@@ -9,10 +9,13 @@
   <Support>https://github.com/cephyrixzyth/Prism-Stage/issues</Support>
   <Project>https://github.com/cephyrixzyth/Prism-Stage</Project>
   <ReadMe>https://github.com/cephyrixzyth/Prism-Stage/blob/main/docs/docker-unraid.md</ReadMe>
-  <Overview>Browser studio for audio-reactive artwork, live cue lists, and projection mapping. Shows and media live in the browser. Use trusted HTTPS for camera, microphone, MIDI, and network receivers. Run the desktop launcher for native show-control integrations.</Overview>
+  <Overview>Browser studio for audio-reactive artwork, live cue lists, and projection mapping. Shows and media live in the browser. Turn on Built-in HTTPS, or use an HTTPS reverse proxy, for camera, microphone, MIDI, and network receivers. Run the desktop launcher for native show-control integrations.</Overview>
   <Category>MediaApp:Other: Tools:Utilities:</Category>
   <WebUI>http://[IP]:[PORT:4863]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/cephyrixzyth/unraid-templates/main/prism-stage/prism-stage.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/cephyrixzyth/unraid-templates/main/prism-stage/icon.png</Icon>
-  <Config Name="WebUI Port" Target="4863" Default="4863" Mode="tcp" Description="Browser studio HTTP port." Type="Port" Display="always" Required="true" Mask="false">4863</Config>
+  <Config Name="WebUI Port" Target="4863" Default="4863" Mode="tcp" Description="Browser studio port (HTTP, or HTTPS when Built-in HTTPS is on)." Type="Port" Display="always" Required="true" Mask="false">4863</Config>
+  <Config Name="Built-in HTTPS" Target="PRISM_TLS" Default="off|self-signed" Mode="" Description="off: plain HTTP (use this behind a reverse proxy). self-signed: serve HTTPS with Prism Stage's own certificate; install SERVER:4863/prism-stage-ca.crt on each device to trust it." Type="Variable" Display="always" Required="false" Mask="false">off</Config>
+  <Config Name="HTTPS names" Target="PRISM_TLS_NAMES" Default="" Mode="" Description="Comma-separated addresses browsers use for the studio, such as the server's LAN IP and host name. They go into the self-signed certificate." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/prism-stage" Mode="rw" Description="Keeps the self-signed certificate across updates, so devices that trust it keep trusting it." Type="Path" Display="advanced" Required="false" Mask="false">/mnt/user/appdata/prism-stage</Config>
 </Container>
