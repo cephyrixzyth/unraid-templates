@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Biblionox</Name>
+  <Repository>cephyrixzyth/biblionox:latest</Repository>
+  <Registry>https://hub.docker.com/r/cephyrixzyth/biblionox</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/cephyrixzyth/Biblionox/issues</Support>
+  <Project>https://github.com/cephyrixzyth/Biblionox</Project>
+  <Overview>Self-hosted library for ebooks, audiobooks, comics, manga, podcasts, magazines and physical books, with built-in readers, an audiobook and podcast player, read-along, Kobo and KOReader sync, OPDS, iOS and Android apps, shelves, a reading journal and plugins. Open the web UI after the first start to create the admin account, then add your book folders as libraries under Admin, using the container paths below (/books, /audiobooks, /comics).</Overview>
+  <Category>MediaServer:Books MediaServer:Music</Category>
+  <WebUI>http://[IP]:[PORT:3333]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/cephyrixzyth/unraid-templates/main/biblionox/biblionox.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/cephyrixzyth/unraid-templates/main/biblionox/icon.png</Icon>
+  <ExtraParams>--restart unless-stopped --user 99:100</ExtraParams>
+  <Config Name="Web UI port" Target="3333" Default="3333" Mode="tcp" Description="Port for the web app, the phone apps and e-readers." Type="Port" Display="always" Required="true" Mask="false">3333</Config>
+  <Config Name="App data" Target="/data" Default="/mnt/user/appdata/biblionox" Mode="rw" Description="Database, settings and cache. Back this up." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/biblionox</Config>
+  <Config Name="Books" Target="/books" Default="" Mode="rw" Description="Your share, for example /mnt/user/media/books. Ebook folder. Add it under Admin as a library with the folder /books. Read-only (ro) works too if you won't rename files from Biblionox." Type="Path" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Audiobooks" Target="/audiobooks" Default="" Mode="rw" Description="Your share, for example /mnt/user/media/audiobooks. Audiobook folder. Add it under Admin as a library with the folder /audiobooks." Type="Path" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Comics" Target="/comics" Default="" Mode="rw" Description="Your share, for example /mnt/user/media/comics. Comics and manga folder. Add it under Admin as a library with the folder /comics." Type="Path" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Inbox" Target="/inbox" Default="" Mode="rw" Description="Your share, for example /mnt/user/downloads/books. New files to sort. Set /inbox as the inbox folder under Admin." Type="Path" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Plugins" Target="/app/plugins" Default="/mnt/user/appdata/biblionox/plugins" Mode="rw" Description="Your own plugins (optional)." Type="Path" Display="advanced" Required="false" Mask="false">/mnt/user/appdata/biblionox/plugins</Config>
+  <Config Name="Public address" Target="PUBLIC_URL" Default="" Mode="" Description="The address people and e-readers use to reach Biblionox, for example http://books.local:3333. Used in e-reader setup links and labels." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Secrets key" Target="SECRETS_KEY" Default="" Mode="" Description="Any long random string. Encrypts download-client and store passwords. Keep a copy somewhere safe." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Trusted proxy" Target="TRUST_PROXY" Default="" Mode="" Description="Only if you use a reverse proxy: its address or network, for example 172.17.0.0/16 for one on the Docker bridge. See docs/configuration.md." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Timezone" Target="TZ" Default="Etc/UTC" Mode="" Description="For loan reminders and release dates." Type="Variable" Display="advanced" Required="false" Mask="false">Etc/UTC</Config>
+  <Config Name="Database" Target="DB_DIALECT" Default="sqlite" Mode="" Description="sqlite (built in), postgres, mysql, mariadb or mssql. Other databases also need DB_HOST, DB_NAME, DB_USER and DB_PASSWORD; see docs/configuration.md." Type="Variable" Display="advanced" Required="false" Mask="false">sqlite</Config>
+</Container>

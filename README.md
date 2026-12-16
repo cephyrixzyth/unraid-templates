@@ -29,3 +29,13 @@ Oneirodex is intended for software you are authorized to share. The image does n
 - Put your server IP or hostname in **TLS hostnames**, then open the WebUI over HTTPS on port 4211 and accept the self-signed certificate once (plain HTTP on 4210 redirects there). Studio recording, MIDI, VR and the DJ key lock need HTTPS.
 
 Issues: [Audiotheca issue tracker](https://github.com/cephyrixzyth/Audiotheca/issues). The AGPL-3.0 license in this repository covers the template files; the Audiotheca application is licensed separately.
+
+## Biblionox
+
+[Biblionox](https://github.com/cephyrixzyth/Biblionox) is a self-hosted library for ebooks, audiobooks, comics, manga, podcasts, magazines and physical books. The template is in [`biblionox/biblionox.xml`](biblionox/biblionox.xml) and installs [`cephyrixzyth/biblionox`](https://hub.docker.com/r/cephyrixzyth/biblionox) for `linux/amd64` and `linux/arm64`.
+
+- Keep **App data** on cache or SSD storage and back it up. It holds the database, settings and covers.
+- Map your **Books**, **Audiobooks** and **Comics** shares, then add each one as a library under **Admin**.
+- Set **Secrets key** to a long random string (`openssl rand -hex 32`) and keep a copy.
+
+Issues: [Biblionox issue tracker](https://github.com/cephyrixzyth/Biblionox/issues)
