@@ -2,13 +2,13 @@
 <Container version="2">
   <Name>Eidolarium</Name>
   <Repository>ghcr.io/cephyrixzyth/prism-stage:latest</Repository>
-  <Registry>https://github.com/cephyrixzyth/Prism-Stage/pkgs/container/prism-stage</Registry>
+  <Registry>https://github.com/cephyrixzyth/Eidolarium/pkgs/container/prism-stage</Registry>
   <Network>bridge</Network>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/cephyrixzyth/Prism-Stage/issues</Support>
-  <Project>https://github.com/cephyrixzyth/Prism-Stage</Project>
-  <ReadMe>https://github.com/cephyrixzyth/Prism-Stage/blob/main/docs/docker-unraid.md</ReadMe>
+  <Support>https://github.com/cephyrixzyth/Eidolarium/issues</Support>
+  <Project>https://github.com/cephyrixzyth/Eidolarium</Project>
+  <ReadMe>https://github.com/cephyrixzyth/Eidolarium/blob/main/docs/docker-unraid.md</ReadMe>
   <Overview>Browser studio for audio-reactive artwork, live cue lists, and projection mapping. Shows and media live in the browser. Turn on Built-in HTTPS, or use an HTTPS reverse proxy, for camera, microphone, MIDI, and network receivers. Set Bridge mode to lan, with sign-in on and Host networking, to drive DMX lights, OSC, Link and NDI from the server.</Overview>
   <Category>MediaApp:Other: Tools:Utilities:</Category>
   <WebUI>http://[IP]:[PORT:4863]/</WebUI>
