@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Container version="2">
   <Name>Eidolarium</Name>
-  <Repository>ghcr.io/cephyrixzyth/prism-stage:latest</Repository>
-  <Registry>https://github.com/cephyrixzyth/Eidolarium/pkgs/container/prism-stage</Registry>
+  <Repository>ghcr.io/cephyrixzyth/eidolarium:latest</Repository>
+  <Registry>https://github.com/cephyrixzyth/Eidolarium/pkgs/container/eidolarium</Registry>
   <Network>bridge</Network>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
@@ -12,17 +12,18 @@
   <Overview>Browser studio for audio-reactive artwork, live cue lists, and projection mapping. Shows and media live in the browser. Turn on Built-in HTTPS, or use an HTTPS reverse proxy, for camera, microphone, MIDI, and network receivers. Set Bridge mode to lan, with sign-in on and Host networking, to drive DMX lights, OSC, Link and NDI from the server.</Overview>
   <Category>MediaApp:Other: Tools:Utilities:</Category>
   <WebUI>http://[IP]:[PORT:4863]/</WebUI>
-  <TemplateURL>https://raw.githubusercontent.com/cephyrixzyth/unraid-templates/main/prism-stage/prism-stage.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/cephyrixzyth/unraid-templates/main/prism-stage/icon.png</Icon>
+  <TemplateURL>https://raw.githubusercontent.com/cephyrixzyth/unraid-templates/main/eidolarium/eidolarium.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/cephyrixzyth/unraid-templates/main/eidolarium/icon.png</Icon>
   <Config Name="WebUI Port" Target="4863" Default="4863" Mode="tcp" Description="Browser studio port (HTTP, or HTTPS when Built-in HTTPS is on)." Type="Port" Display="always" Required="true" Mask="false">4863</Config>
   <Config Name="Built-in HTTPS" Target="PRISM_TLS" Default="off|self-signed" Mode="" Description="off: plain HTTP (use this behind a reverse proxy). self-signed: serve HTTPS with Eidolarium's own certificate; install SERVER:4863/prism-stage-ca.crt on each device to trust it." Type="Variable" Display="always" Required="false" Mask="false">off</Config>
   <Config Name="HTTPS names" Target="PRISM_TLS_NAMES" Default="" Mode="" Description="Comma-separated addresses browsers use for the studio, such as the server's LAN IP and host name. They go into the self-signed certificate." Type="Variable" Display="always" Required="false" Mask="false"></Config>
   <Config Name="Sign-in" Target="PRISM_ACCOUNTS" Default="off|on" Mode="" Description="on: everyone signs in, and each person's saved shows are kept on the server in /config/accounts.db." Type="Variable" Display="always" Required="false" Mask="false">off</Config>
   <Config Name="Administrator name" Target="PRISM_ADMIN_USER" Default="" Mode="" Description="With sign-in on, creates this administrator at first start. Leave empty to use the setup code from the log instead." Type="Variable" Display="always" Required="false" Mask="false"></Config>
   <Config Name="Administrator password" Target="PRISM_ADMIN_PASSWORD" Default="" Mode="" Description="Password for that administrator, at least 8 characters. Only used when nobody has an account yet." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Reverse proxy address" Target="PRISM_TRUSTED_PROXIES" Default="" Mode="" Description="With Sign-in on and behind a reverse proxy such as Nginx Proxy Manager: its address or network as this container sees it, such as 172.17.0.1. Failed sign-ins are then counted per visitor. The server log names the address to use." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Bridge mode" Target="PRISM_BRIDGE" Default="off|lan" Mode="" Description="lan: drive DMX lights, OSC, PJ-Link, Pro DJ Link, Ableton Link and NDI from the studio. Needs Sign-in on, and set Network Type to Host so broadcasts reach the show network." Type="Variable" Display="always" Required="false" Mask="false">off</Config>
   <Config Name="NDI runtime" Target="PRISM_NDI_LIBRARY" Default="" Mode="" Description="With Bridge mode lan: path inside the container to libndi.so.6, mounted from the host, for NDI output and input. Leave empty without NDI." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Clip size limit (MB)" Target="PRISM_CLIP_MAX_MB" Default="2048" Mode="" Description="With sign-in on: the largest video clip one person can keep on the server." Type="Variable" Display="advanced" Required="false" Mask="false">2048</Config>
   <Config Name="Clip space per person (MB)" Target="PRISM_CLIP_QUOTA_MB" Default="20480" Mode="" Description="With sign-in on: how much video each person can keep on the server, in /config/clips." Type="Variable" Display="advanced" Required="false" Mask="false">20480</Config>
-  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/prism-stage" Mode="rw" Description="Keeps the self-signed certificate, accounts, saved shows and video clips across updates. Make it writable for UID 10001." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/prism-stage</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/eidolarium" Mode="rw" Description="Keeps the self-signed certificate, accounts, saved shows and video clips across updates. Make it writable for UID 10001." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/eidolarium</Config>
 </Container>

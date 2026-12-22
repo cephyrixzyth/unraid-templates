@@ -16,7 +16,7 @@ Oneirodex is for software you are authorized to share. It ships no BIOS or firmw
 Project and source: https://github.com/cephyrixzyth/Audiotheca
 Issues: https://github.com/cephyrixzyth/Audiotheca/issues
 
-**Eidolarium** (formerly Prism Stage) is a browser studio for audio-reactive visuals, cue lists, and projection mapping. The container serves the studio over TCP 4863. Existing Prism Stage installs keep their settings and appdata.
+**Eidolarium** (formerly Prism Stage) is a browser studio for audio-reactive visuals, cue lists, and projection mapping. The container serves the studio over TCP 4863. Existing Prism Stage installs keep their settings and appdata: edit the container and change Repository to ghcr.io/cephyrixzyth/eidolarium:latest.
 
 Project and source: https://github.com/cephyrixzyth/Eidolarium
 Setup guide: https://github.com/cephyrixzyth/Eidolarium/blob/main/docs/docker-unraid.md
