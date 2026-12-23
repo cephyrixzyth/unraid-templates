@@ -26,6 +26,11 @@ Issues: https://github.com/cephyrixzyth/Eidolarium/issues
 
 Project and source: https://github.com/cephyrixzyth/Biblionox
 Issues: https://github.com/cephyrixzyth/Biblionox/issues
+
+**Noctiflux** watches your folders and runs each new file through a blueprint, a set of steps you connect in the browser: check a codec, encode video, convert audio, images or books, move files, send a notification.
+
+Project and source: https://github.com/cephyrixzyth/Noctiflux
+Issues: https://github.com/cephyrixzyth/Noctiflux/issues
   </Profile>
   <Icon>https://raw.githubusercontent.com/cephyrixzyth/unraid-templates/main/icon.png</Icon>
   <WebPage>https://github.com/cephyrixzyth/Oneirodex</WebPage>
