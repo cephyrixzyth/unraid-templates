@@ -39,3 +39,15 @@ Issues: [Audiotheca issue tracker](https://github.com/cephyrixzyth/Audiotheca/is
 - Set **Secrets key** to a long random string (`openssl rand -hex 32`) and keep a copy.
 
 Issues: [Biblionox issue tracker](https://github.com/cephyrixzyth/Biblionox/issues)
+
+## Noctiflux
+
+[Noctiflux](https://github.com/cephyrixzyth/Noctiflux) watches folders and runs each new file through a blueprint, a set of steps you connect in the browser. The template is in [`noctiflux/noctiflux.xml`](noctiflux/noctiflux.xml) and installs `ghcr.io/cephyrixzyth/noctiflux` for `linux/amd64` and `linux/arm64`.
+
+- Set **Desk address** to the exact address you will open, for example `http://192.168.1.10:8787`. Any other address gets a 403 page.
+- Map **Media** to the share to process. Inside Noctiflux it is `/media`, so a library for its movies folder is `/media/movies`.
+- Keep **Appdata** on cache or SSD storage with room for your largest files. It holds the database and working copies.
+- On the first start, open the WebUI and enter the claim key from the container log to create the administrator.
+- If you add another path to the container, add it to **Path map** (advanced settings) as well, or blueprint steps cannot write there.
+
+Issues: [Noctiflux issue tracker](https://github.com/cephyrixzyth/Noctiflux/issues). The AGPL-3.0 license in this repository covers the template files, not the Noctiflux application.

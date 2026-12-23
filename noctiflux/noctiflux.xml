@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Noctiflux</Name>
+  <Repository>ghcr.io/cephyrixzyth/noctiflux:latest</Repository>
+  <Registry>https://github.com/cephyrixzyth/Noctiflux/pkgs/container/noctiflux</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/cephyrixzyth/Noctiflux/issues</Support>
+  <Project>https://github.com/cephyrixzyth/Noctiflux</Project>
+  <ReadMe>https://github.com/cephyrixzyth/unraid-templates/blob/main/README.md#noctiflux</ReadMe>
+  <Overview>Noctiflux processes files for you. It watches your folders, runs each new file through a blueprint, and delivers the result. A blueprint is a set of steps you connect in the browser: check a codec, encode video, convert audio, images or books, move or rename files, send a notification.
+
+The web desk manages watched libraries, the queue, reports, scheduled tasks, webhooks and processing workers on other machines. FFmpeg is included. Encoding runs on the CPU with this template.
+
+Before you click Apply, set Desk address to the exact address you will open, for example http://192.168.1.10:8787. The desk refuses any other address with a 403 page.
+
+On the first start, open the WebUI and enter the claim key from the container log to create the administrator, or set Administrator password below and sign in as admin. Then add your folders as libraries, using paths that start with /media.</Overview>
+  <Category>Tools:Utilities MediaApp:Video MediaApp:Other</Category>
+  <WebUI>http://[IP]:[PORT:8787]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/cephyrixzyth/unraid-templates/main/noctiflux/noctiflux.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/cephyrixzyth/unraid-templates/main/noctiflux/icon.png</Icon>
+  <ExtraParams>--restart=unless-stopped</ExtraParams>
+  <ExtraSearchTerms>transcode ffmpeg encode hevc automation workflow media processing</ExtraSearchTerms>
+  <Config Name="WebUI port" Target="8787" Default="8787" Mode="tcp" Description="Port for the desk. If you change it, change it in Desk address too." Type="Port" Display="always" Required="true" Mask="false">8787</Config>
+  <Config Name="Desk address" Target="NOCTIFLUX_DESK_ORIGINS" Default="" Mode="" Description="Required. The address you open the desk on, with http:// and the port, for example http://192.168.1.10:8787. Separate several with commas, for example http://192.168.1.10:8787,https://noctiflux.example.com. Any other address gets a 403 page." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Appdata" Target="/data" Default="/mnt/user/appdata/noctiflux/data" Mode="rw" Description="Database, settings and working copies of the files being processed. Keep it on cache or SSD storage with room for your largest files, and back it up." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/noctiflux/data</Config>
+  <Config Name="Media" Target="/media" Default="" Mode="rw" Description="The share to process, for example /mnt/user/media. Inside Noctiflux it is /media, so a library for its movies folder is /media/movies." Type="Path" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Administrator password" Target="NOCTIFLUX_ADMIN_PASSWORD" Default="" Mode="" Description="Optional, at least 12 characters (a shorter one stops the container from starting). Creates the account admin on the first start. Leave empty to use the claim key from the container log instead." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Path map" Target="NOCTIFLUX_NATIVE_PATH_MAP" Default="{&quot;/media&quot;:&quot;/media&quot;}" Mode="" Description="Folders blueprint steps may write to. Leave as it is, unless you add another path to this container: then add it here too, for example {&quot;/media&quot;:&quot;/media&quot;,&quot;/downloads&quot;:&quot;/downloads&quot;}." Type="Variable" Display="advanced" Required="true" Mask="false">{&quot;/media&quot;:&quot;/media&quot;}</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID Noctiflux runs as (99 = nobody). It needs write access to your media." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID Noctiflux runs as (100 = users)." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+  <Config Name="Docker Mods files" Target="/app/common" Default="/mnt/user/appdata/noctiflux/common" Mode="rw" Description="Keeps files that Docker Mods install, across updates." Type="Path" Display="advanced" Required="false" Mask="false">/mnt/user/appdata/noctiflux/common</Config>
+  <Config Name="Reverse proxy address" Target="NOCTIFLUX_RELAYS" Default="" Mode="" Description="Only behind a reverse proxy: its address or network as this container sees it, for example 172.17.0.0/16. Also add the public address to Desk address." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Drop forms port" Target="8788" Default="8788" Mode="tcp" Description="Only for drop forms, the upload portal for other people. It needs an HTTPS reverse proxy in front of this port." Type="Port" Display="advanced" Required="false" Mask="false">8788</Config>
+  <Config Name="Drop forms address" Target="NOCTIFLUX_DROP_PUBLIC_ORIGIN" Default="" Mode="" Description="Only for drop forms: the portal's public HTTPS address, for example https://drop.example.com." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>
