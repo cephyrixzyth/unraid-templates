@@ -47,7 +47,7 @@ Issues: [Biblionox issue tracker](https://github.com/cephyrixzyth/Biblionox/issu
 - Set **Desk address** to the exact address you will open, for example `http://192.168.1.10:8787`. Any other address gets a 403 page.
 - Map **Media** to the share to process. Inside Noctiflux it is `/media`, so a library for its movies folder is `/media/movies`.
 - Keep **Appdata** on cache or SSD storage with room for your largest files. It holds the database and working copies.
-- On the first start, open the WebUI and enter the claim key from the container log to create the administrator.
+- On the first start, open the WebUI and enter the claim key from the container log to create the administrator, or set **Administrator username** and **Administrator password** in the template before installing. To rename an account later, use **Sign-in settings → Local accounts → Edit** in the WebUI.
 - If you add another path to the container, add it to **Path map** (advanced settings) as well, or blueprint steps cannot write there.
 
 Issues: [Noctiflux issue tracker](https://github.com/cephyrixzyth/Noctiflux/issues). The AGPL-3.0 license in this repository covers the template files, not the Noctiflux application.
