@@ -49,5 +49,7 @@ Issues: [Biblionox issue tracker](https://github.com/cephyrixzyth/Biblionox/issu
 - Keep **Appdata** on cache or SSD storage with room for your largest files. It holds the database and working copies.
 - On the first start, open the WebUI and enter the claim key from the container log to create the administrator, or set **Administrator username** and **Administrator password** in the template before installing. To rename an account later, use **Sign-in settings → Local accounts → Edit** in the WebUI.
 - If you add another path to the container, add it to **Path map** (advanced settings) as well, or blueprint steps cannot write there.
+- For the **Torrents** page (1.3.0 and later), choose **Add another Path, Port, Variable, Label or Device** and add container port `6881` twice, once as TCP and once as UDP, each with host port `6881`. Without it downloads work, but slower. If another torrent client already uses 6881, take another number for both ports and enter it under **Torrent settings** as well.
+- To convert films on the **Player** page (1.3.0 and later) with an Intel or AMD graphics card, add the device `/dev/dri` in the same way, then choose the card under **Player → Setup**. This has not been tested on an Unraid server.
 
 Issues: [Noctiflux issue tracker](https://github.com/cephyrixzyth/Noctiflux/issues). The AGPL-3.0 license in this repository covers the template files, not the Noctiflux application.

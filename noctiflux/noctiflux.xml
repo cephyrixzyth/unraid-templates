@@ -11,7 +11,7 @@
   <ReadMe>https://github.com/cephyrixzyth/unraid-templates/blob/main/README.md#noctiflux</ReadMe>
   <Overview>Noctiflux processes files for you. It watches your folders, runs each new file through a blueprint, and delivers the result. A blueprint is a set of steps you connect in the browser: check a codec, encode video, convert audio, images or books, move or rename files, send a notification.
 
-The web desk manages watched libraries, the queue, reports, scheduled tasks, webhooks and processing workers on other machines. FFmpeg is included. Encoding runs on the CPU with this template.
+The web desk manages watched libraries, the queue, reports, scheduled tasks, webhooks and processing workers on other machines. FFmpeg is included. It can also play your films and music in the browser, take requests for films and series, and download torrents. Encoding runs on the CPU with this template. The README explains the extra ports for torrents.
 
 Before you click Apply, set Desk address to the exact address you will open, for example http://192.168.1.10:8787. The desk refuses any other address with a 403 page.
 
